@@ -12,20 +12,25 @@ def exigir_login():
     if 'usuario_id' not in session:
         flash("Você precisa estar logado para acessar esta página.")
         return redirect(url_for('autenticacao.login'))
+    
+def converter_vagas_para_inteiro(texto):
+    texto = texto.strip()
+    return int(texto) if texto.isdigit() else None
 
 @evento_bp.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
         # O __init__ do modelo do ORM aceita apenas argumentos NOMEADOS.
+
         evento = Evento(
-            request.form["nome"],
-            request.form["data"],
-            request.form["local"],
-            request.form["vagas"]
+            nome=request.form["nome"],
+            data=request.form["data"],
+            local=request.form["local"],
+            vagas=converter_vagas_para_inteiro(request.form["vagas"])
         )
         EventoDAO.salvar(evento)
         flash("Evento cadastrado com sucesso!")
-        return redirect(url_for("evento.index"))
+        return redirect(url_for("eventos.index"))
 
     return render_template("index.html", eventos=EventoDAO.listar())
 
@@ -39,14 +44,14 @@ def editar(id):
     if request.method == "POST":
         EventoDAO.atualizar(
             evento,
-            request.form["nome"],
-            request.form["data"],
-            request.form["local"],
-            request.form["vagas"],
+            nome=request.form["nome"],
+            data=request.form["data"],
+            local=request.form["local"],
+            vagas=converter_vagas_para_inteiro(request.form["vagas"]),
         )
         flash("Evento atualizado com sucesso!")
-        # "evento.index" = nome do Blueprint + nome da funcao da rota
-        return redirect(url_for("evento.index"))
+        # "eventos.index" = nome do Blueprint + nome da funcao da rota
+        return redirect(url_for("eventos.index"))
 
     return render_template("editar.html", evento=evento)
 
@@ -60,12 +65,4 @@ def deletar(id):
 
     EventoDAO.deletar(evento)
     flash("Evento excluído com sucesso!")
-    return redirect(url_for("evento.index"))
-
-
-def exigir_login():
-    # Verifica se o usuário está logado antes de acessar qualquer rota
-    if 'usuario_id' not in session:
-        flash("Você precisa estar logado para acessar esta página.")
-        # Redireciona para a página de login
-        return redirect(url_for('autenticacao.login'))
+    return redirect(url_for("eventos.index"))
