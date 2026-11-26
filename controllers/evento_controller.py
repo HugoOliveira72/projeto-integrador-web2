@@ -21,7 +21,6 @@ def converter_vagas_para_inteiro(texto):
 def index():
     if request.method == "POST":
         # O __init__ do modelo do ORM aceita apenas argumentos NOMEADOS.
-
         evento = Evento(
             nome=request.form["nome"],
             data=request.form["data"],
@@ -30,7 +29,9 @@ def index():
         )
         EventoDAO.salvar(evento)
         flash("Evento cadastrado com sucesso!")
-        return redirect(url_for("eventos.index"))
+        resposta = redirect("/")
+        resposta.set_cookie("exibicao", "compacta", max_age=3600)  # cookie de teste
+        return resposta
 
     return render_template("index.html", eventos=EventoDAO.listar())
 
@@ -51,10 +52,8 @@ def editar(id):
         )
         flash("Evento atualizado com sucesso!")
         # "eventos.index" = nome do Blueprint + nome da funcao da rota
-        return redirect(url_for("eventos.index"))
-
+        return redirect("/")
     return render_template("editar.html", evento=evento)
-
 
 # Somente POST: excluir altera dados, entao nunca deve ser feito por link (GET).
 @evento_bp.route("/deletar/<int:id>", methods=["POST"])
@@ -65,4 +64,4 @@ def deletar(id):
 
     EventoDAO.deletar(evento)
     flash("Evento excluído com sucesso!")
-    return redirect(url_for("eventos.index"))
+    return redirect("/")
