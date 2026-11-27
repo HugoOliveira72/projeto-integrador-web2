@@ -23,6 +23,7 @@
 <!--Url for é um arquivo que está fora do diretório static-->
 
 <a href="{{url_for('eventos.index')}}">Lista de Eventos</a>
+<form method = "post" action="{{ url_for('eventos.deletar', id= e.id) }}">
     </nav>
 </header>
 
