@@ -2,8 +2,9 @@ from flask import (flash, request, session, redirect,
                    url_for, render_template, Blueprint, abort)
 from functools import wraps
 from dao.evento_dao import EventoDAO
-
 from models.evento import Evento
+from extensions import db
+from flask import jsonify
 
 evento_bp = Blueprint('eventos', __name__)
 
@@ -12,12 +13,6 @@ def exigir_login():
     if 'usuario_id' not in session:
         flash("Você precisa estar logado para acessar esta página.")
         return redirect(url_for('autenticacao.login'))
-
-#Sessao: gravar e ler valores
-
-session["nome"] = request.form["nome"]
-nome = session.get("nome", "Visitante")  # valor default se nao existir
-session.clear()  # limpa toda a sessao
 
 # Contador de visitas
 
@@ -95,3 +90,21 @@ def entrar():
         flash("Olá, " + session["nome"] + ", você entrou no sistema!" )
         return redirect(url_for("eventos.index"))
     return render_template("login.html", usuario=session.get("nome", "Visitante"))
+
+
+# Route sair sessão
+@evento_bp.route("/sair", methods=["GET"])
+def sair():
+    session.pop("nome", None) #remove nome da sessão
+    flash("Você saiu do sistema!")
+    return redirect(url_for("eventos.index"))
+
+# Rota Jsonify
+
+@evento_bp.route("/api/eventos", methods = ["GET"])
+def listar_eventos_json():
+    lista = []
+
+    for evento in EventoDAO.listar():
+        lista.append(evento.para_dicionario())
+    return jsonify(lista)
