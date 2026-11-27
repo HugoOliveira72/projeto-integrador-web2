@@ -97,7 +97,7 @@ def entrar():
 def sair():
     session.pop("nome", None) #remove nome da sessão
     flash("Você saiu do sistema!")
-    return redirect(url_for("eventos.index"))
+    return redirect(url_for("autentificacao.login")) # usuarios autentificados
 
 # Rota Jsonify
 
