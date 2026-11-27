@@ -18,13 +18,13 @@ function alternarExibicao() {
 
 // Reagir a um submit do formulário
 
-const formLogin = document.getElementById("formLogin");
+var formLogin = document.getElementById("formLogin");
 const error = document.getElementById("error");
 
 if (formLogin && error) {
     formLogin.addEventListener("submit", function fazerLogin(evento) {
         //Guarda o valor do input senha
-        const senha = document.getElementById("senha").value;
+        var senha = document.getElementById("senha").value;
         let mensagemErro = "";
 
         //Tamanho min da senha eh 6 e max 20
