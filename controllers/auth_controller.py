@@ -5,6 +5,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from models.usuario import Usuario
 from werkzeug.security import check_password_hash
 
+senha_hash = generate_password_hash("minha_senha_secreta")
+confirmar_senha = check_password_hash(senha_hash, "minha_senha_secreta")  # retorna True
+
 autenticacao_bp = Blueprint("autenticacao", __name__)
 
 
