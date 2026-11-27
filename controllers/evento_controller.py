@@ -12,10 +12,30 @@ def exigir_login():
     if 'usuario_id' not in session:
         flash("Você precisa estar logado para acessar esta página.")
         return redirect(url_for('autenticacao.login'))
+
+#Sessao: gravar e ler valores
+
+session["nome"] = request.form["nome"]
+nome = session.get("nome", "Visitante")  # valor default se nao existir
+session.clear()  # limpa toda a sessao
+
+# Contador de visitas
+
+contador = { "total": 0 }
+
+def index():
+    session["visitas"] = session.get("visitas", 0) + 1
+    contador["total"] = session["total"] + 1
+    eventos = EventoDAO.listar()
+    return render_template("index.html", eventos=eventos, visitas=session["visitas"], total=contador["total"])
+
+# Funcoes auxiliares
     
 def converter_vagas_para_inteiro(texto):
     texto = texto.strip()
     return int(texto) if texto.isdigit() else None
+
+# Rotas
 
 @evento_bp.route("/", methods=["GET", "POST"])
 def index():
@@ -29,13 +49,13 @@ def index():
         )
         EventoDAO.salvar(evento)
         flash("Evento cadastrado com sucesso!")
-        resposta = redirect("/")
+        resposta = redirect("eventos.index")
         resposta.set_cookie("exibicao", "compacta", max_age=3600)  # cookie de teste
         return resposta
 
     return render_template("index.html", eventos=EventoDAO.listar())
 
-
+# UPDATE 
 @evento_bp.route("/editar/<int:id>", methods=["GET", "POST"])
 def editar(id):
     evento = EventoDAO.buscar_por_id(id)
@@ -52,7 +72,7 @@ def editar(id):
         )
         flash("Evento atualizado com sucesso!")
         # "eventos.index" = nome do Blueprint + nome da funcao da rota
-        return redirect("/")
+        return redirect("eventos.index")
     return render_template("editar.html", evento=evento)
 
 # Somente POST: excluir altera dados, entao nunca deve ser feito por link (GET).
@@ -64,4 +84,14 @@ def deletar(id):
 
     EventoDAO.deletar(evento)
     flash("Evento excluído com sucesso!")
-    return redirect("/")
+    return redirect("eventos.index")
+
+# Route entrar sessão
+
+@evento_bp.route("/entrar", methods=["GET", "POST"])
+def entrar():
+    if request.method == "POST":
+        session["nome"] = request.form["nome"] #nome visitante gravado
+        flash("Olá, " + session["nome"] + ", você entrou no sistema!" )
+        return redirect(url_for("eventos.index"))
+    return render_template("login.html", usuario=session.get("nome", "Visitante"))
