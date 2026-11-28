@@ -27,4 +27,9 @@ if __name__ == "__main__":
         db.create_all()
 
     app.run(debug=True)
+
+#AULa 15
+#app.register_blueprint(evento_bp) 
+#app.register_blueprint(auth_bp)
+#app.register_blueprint(api_bp) 
     
