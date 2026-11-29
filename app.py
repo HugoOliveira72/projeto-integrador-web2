@@ -3,6 +3,8 @@ from controllers.evento_controller import evento_bp
 from controllers.auth_controller import autenticacao_bp
 from database import criar_tabelas, conectar_banco
 from extensions import db
+from controllers.api_controller import api_bp
+
 
 # Cria o app Flask e
 app = Flask(__name__)
@@ -28,8 +30,7 @@ if __name__ == "__main__":
 
     app.run(debug=True)
 
-#AULa 15
-#app.register_blueprint(evento_bp) 
-#app.register_blueprint(auth_bp)
-#app.register_blueprint(api_bp) 
+app.register_blueprint(evento_bp) 
+app.register_blueprint(autenticacao_bp)
+app.register_blueprint(api_bp) 
     

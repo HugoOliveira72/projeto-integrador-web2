@@ -1,20 +1,21 @@
-console.log("Script carregado com sucesso!");
-
-// Reagir a um clique
+// Função do botão alternar exibição
 
 var botao = document.getElementById("alternar");
 
-botao.addEventListener("click", function alternarExibicao() {
-    console.log("Usuario clicou no botão");
-    document.body.classList.toggle("modo-escuro");
-});
+if (botao) {
+    botao.addEventListener("click", alternarExibicao); {
+        console.log("Usuario clicou no botão");
+        document.body.classList.toggle("modo-escuro");
+    }
+}
 
-// Funcao que irá ser executada quando o usuario clicar no botão
 function alternarExibicao() {
     botao.style.backgroundColor = "red";
     botao.style.color = "white";
     botao.textContent = "Exibição alternada!";
 }
+
+// Parte do FETCH
 
 // Reagir a um submit do formulário
 
@@ -34,12 +35,11 @@ if (formLogin && error) {
             mensagemErro = "A senha não pode ter mais de 20 caracteres.";
         }
 
-
         error.textContent = mensagemErro;
         // temos que criar esse evento
-        //if (mensagemErro) {
-          //  evento.preventDefault();
-        //}
+        if (mensagemErro) {
+            evento.preventDefault();
+        }
 
     });
 }

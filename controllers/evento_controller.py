@@ -11,6 +11,9 @@ evento_bp = Blueprint('eventos', __name__)
 @evento_bp.before_request
 def exigir_login():
     if 'usuario_id' not in session:
+        if '/api/' in request.path:
+            return jsonify({"erro": "Não autorizado"}), 401
+        #Usuario não logado, redireciona para a página de login
         flash("Você precisa estar logado para acessar esta página.")
         return redirect(url_for('autenticacao.login'))
 
@@ -99,7 +102,9 @@ def sair():
     flash("Você saiu do sistema!")
     return redirect(url_for("autenticacao.login")) # usuarios autentificados
 
-# Rota Jsonify
+# Rotas Jsonify
+
+#Rota para listar eventos em formato JSON
 
 @evento_bp.route("/api/eventos", methods = ["GET"])
 def listar_eventos_json():
@@ -108,3 +113,21 @@ def listar_eventos_json():
     for evento in EventoDAO.listar():
         lista.append(evento.para_dicionario())
     return jsonify(lista)
+
+#Rota POST para criar evento em formato JSON
+
+@evento_bp.route("/api/eventos", methods = ["POST"])
+def api_cadastrar():
+    dados = request.get_json()
+    #Validar os dados recebidos e apontar lacunas
+    if not dados.get("nome") or not dados.get("data") or not dados.get("local") or not dados.get("vagas"):
+        return jsonify({"erro": "Dados incompletos"}), 400
+    
+    evento = Evento(
+        nome=dados["nome"],
+        data=dados["data"],
+        local=dados["local"],
+        vagas=dados["vagas"]
+    )
+    EventoDAO.salvar(evento)
+    return jsonify(evento.para_dicionario()), 201
