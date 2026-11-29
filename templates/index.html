@@ -34,7 +34,7 @@
         vagas
 
         <!--UPDATE, temos o id com argumento-->
-        <a href="{{ url_for('eventos.editar', id=e.id) }}">Editar</a>
+        <a href="{{ url_for('eventos.editar', id=e.id) }}" class="btn">Editar</a>
 
         <!--DELETE, sem link: precisa ser um formulario POST-->
         <form method="post" action="{{ url_for('eventos.deletar', id=e.id) }}"

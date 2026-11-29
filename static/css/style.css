@@ -34,18 +34,29 @@ input:focus {
     outline: none; /* Remove default outline */
 }
 
- button {
-    background-color: #0a668e;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 20px;
-    cursor: pointer;
-    display: block;
-    margin: 1px 10px 20px 1px ;
-    align-items: center;
- }
+button, .btn {
+   background-color: #0a668e;
+   color: white;
+   border: none;
+   border-radius: 4px;
+   padding: 8px 16px;
+   cursor: pointer;
+   display: inline-block;      /* Faz ficarem lado a lado na mesma linha */
+   width: auto;               
+   margin: 5px 8px 15px 0;     /* Espaço limpo entre Editar e Excluir */
+   text-decoration: none;      /* Remove o sublinhado dos links */
+   font-size: 14px;
+   font-family: inherit;       /* Garante a mesma fonte no <a> e no <button> */
+   line-height: normal;
+}
 
  button:hover {
     background-color: #084e6d;
  }
+
+li form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}

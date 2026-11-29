@@ -44,7 +44,7 @@ def index():
         )
         EventoDAO.salvar(evento)
         flash("Evento cadastrado com sucesso!")
-        resposta = redirect("eventos.index")
+        resposta = redirect(url_for("eventos.index"))
         resposta.set_cookie("exibicao", "compacta", max_age=3600)  # cookie de teste
         return resposta
 
@@ -67,7 +67,7 @@ def editar(id):
         )
         flash("Evento atualizado com sucesso!")
         # "eventos.index" = nome do Blueprint + nome da funcao da rota
-        return redirect("eventos.index")
+        return redirect(url_for("eventos.index"))
     return render_template("editar.html", evento=evento)
 
 # Somente POST: excluir altera dados, entao nunca deve ser feito por link (GET).
@@ -79,7 +79,7 @@ def deletar(id):
 
     EventoDAO.deletar(evento)
     flash("Evento excluído com sucesso!")
-    return redirect("eventos.index")
+    return redirect(url_for("eventos.index"))
 
 # Route entrar sessão
 
@@ -97,7 +97,7 @@ def entrar():
 def sair():
     session.pop("nome", None) #remove nome da sessão
     flash("Você saiu do sistema!")
-    return redirect(url_for("autentificacao.login")) # usuarios autentificados
+    return redirect(url_for("autenticacao.login")) # usuarios autentificados
 
 # Rota Jsonify
 
