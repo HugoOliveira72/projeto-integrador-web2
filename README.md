@@ -37,7 +37,7 @@ python -m venv venv
 
    - **Windows (PowerShell):**
 
-   - ```
+```
 .\venv\Scripts\Activate
 ```
 
@@ -74,13 +74,13 @@ docker build -t meu-flask-app:1.0 .
 
    - **Modo Interativo (com logs no terminal):**
 
-   - ```
+```
 docker run --name meu-flask-container -p 5000:5000 meu-flask-app:1.0
 ```
 
    - **Modo Em Segundo Plano (Detached):**
 
-   - ```
+```
 docker run -d --name meu-flask-container -p 5000:5000 meu-flask-app:1.0
 ```
 
@@ -172,4 +172,8 @@ Dockerfile ───────► docker build ───► Imagem Docker
                                             ▼
                                    http://localhost:5000
 ```
+
+## Diagrama entidade relacionamento - Banco de dados
+
+<img width="907" height="384" alt="image" src="https://github.com/user-attachments/assets/d18a556a-fc28-4def-b756-7633e9f90a04" />
 
