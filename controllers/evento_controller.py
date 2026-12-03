@@ -21,12 +21,6 @@ def exigir_login():
 
 contador = { "total": 0 }
 
-def index():
-    session["visitas"] = session.get("visitas", 0) + 1
-    contador["total"] = session["total"] + 1
-    eventos = EventoDAO.listar()
-    return render_template("index.html", eventos=eventos, visitas=session["visitas"], total=contador["total"])
-
 # Funcoes auxiliares
     
 def converter_vagas_para_inteiro(texto):
@@ -37,6 +31,8 @@ def converter_vagas_para_inteiro(texto):
 
 @evento_bp.route("/", methods=["GET", "POST"])
 def index():
+    session["visitas"] = session.get("visitas", 0) + 1
+    contador["total"] += 1
     if request.method == "POST":
         # O __init__ do modelo do ORM aceita apenas argumentos NOMEADOS.
         evento = Evento(
@@ -51,7 +47,8 @@ def index():
         resposta.set_cookie("exibicao", "compacta", max_age=3600)  # cookie de teste
         return resposta
 
-    return render_template("index.html", eventos=EventoDAO.listar())
+    return render_template("index.html", eventos=EventoDAO.listar(), visitas=session["visitas"], 
+        total=contador["total"])
 
 # UPDATE 
 @evento_bp.route("/editar/<int:id>", methods=["GET", "POST"])
@@ -101,7 +98,7 @@ def sair():
     session.pop("nome", None) #remove nome da sessão
     session.clear()
     flash("Você saiu do sistema!")
-    return redirect(url_for("evento.index")) 
+    return redirect(url_for("eventos.index")) 
 
 # Rotas Jsonify
 
