@@ -57,5 +57,6 @@ def autenticar_usuario(email, password):
     if usuario and check_password_hash(usuario.senha_hash, password):
         session["usuario_id"] = usuario.id
         session["usuario_perfil"] = usuario.perfil
+        session["nome"] = usuario.nome            # Salva o nome para a saudação
         return True
     return False
