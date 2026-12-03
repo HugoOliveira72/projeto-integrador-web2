@@ -96,11 +96,12 @@ def entrar():
 
 
 # Route sair sessão
-@evento_bp.route("/sair", methods=["GET"])
+@evento_bp.route("/sair", methods=["POST"])
 def sair():
     session.pop("nome", None) #remove nome da sessão
+    session.clear()
     flash("Você saiu do sistema!")
-    return redirect(url_for("autenticacao.login")) # usuarios autentificados
+    return redirect(url_for("evento.index")) 
 
 # Rotas Jsonify
 
