@@ -73,6 +73,10 @@ def editar(id):
 # Somente POST: excluir altera dados, entao nunca deve ser feito por link (GET).
 @evento_bp.route("/deletar/<int:id>", methods=["POST"])
 def deletar(id):
+    # Verifica se é admin
+    if session.get("usuario_perfil") != "admin":
+        flash("Acesso negado. Apenas administradores podem excluir eventos.", "error")
+        return redirect(url_for("eventos.index"))
     evento = EventoDAO.buscar_por_id(id)
     if evento is None:
         abort(404)
