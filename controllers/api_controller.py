@@ -40,7 +40,7 @@ def substituir_evento_por_id(id):
    return jsonify(evento.para_dicionario())
 
 # Rota deletar evento por ID
-@evento_bp.route("/api/eventos/<int:id>", methods=["DELETE"])
+@api_bp.route("/eventos/<int:id>", methods=["DELETE"])
 def excluir(id):
     # Verifica se está logado e se é admin
     if session.get("usuario_perfil") != "admin":
