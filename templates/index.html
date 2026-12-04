@@ -5,48 +5,43 @@
 {% block conteudo %}
 
 
-    <h1>Cadastro de Eventos</h1>
-    
-    <button id="alternar">Alternar exibição</button>
+  <h1>Cadastro de Eventos</h1>
 
-    <form method="post">
-      <input name="nome" placeholder="Insira o nome do evento" required>
-      <input name="data" type="date" placeholder="Insira a data do evento (AAAA-MM-DD)" required>
-      <input name="local" placeholder="Insira o local do evento">
-      <input name="vagas" placeholder="Insira o número de vagas">
-      <button type="submit">Cadastrar</button>
-    </form>
+  <button id="alternar">Alternar exibição</button>
+
+  <form method="post">
+    <input name="nome" placeholder="Insira o nome do evento" required>
+    <input name="data" type="date" placeholder="Insira a data do evento (AAAA-MM-DD)" required>
+    <input name="local" placeholder="Insira o local do evento">
+    <input name="vagas" placeholder="Insira o número de vagas">
+    <button type="submit">Cadastrar</button>
+  </form>
 
 
-    <h2>Eventos Cadastrados</h2>
+  <h2>Eventos Cadastrados</h2>
 
-    <!--Se existe eventos dentro da lista-->
-    {% if eventos %}
+  <button type="button" id="atualizar-lista">Atualizar lista</button>
 
-    <!--output: X eventos cadastrados-->
-     <p class="contagem">{{ eventos|length }} evento(s) cadastrados.</p>
+  {% if eventos %}
+  <p class="contagem" id="contagem-eventos">{{ eventos|length }} evento(s) cadastrados.</p>
 
-     <ul>
-      {% for e in eventos %}
-      <li>
-        <!--Exibe conteúdo da variável (vagas vazio = None, mostramos em branco)-->
-        <strong>{{ e.id }}</strong> — {{ e.nome }} — {{ e.data }} — {{ e.local }} — {{ '' if e.vagas is none else e.vagas }}
-        vagas
+  <ul id="lista-eventos">
+    {% for e in eventos %}
+    <li>
+      <strong>{{ e.id }}</strong> — {{ e.nome }} — {{ e.data }} — {{ e.local }} — {{ '' if e.vagas is none else e.vagas }}
+      vagas
 
-        <!--UPDATE, temos o id com argumento-->
-        <a href="{{ url_for('eventos.editar', id=e.id) }}" class="btn">Editar</a>
+      <a href="{{ url_for('eventos.editar', id=e.id) }}" class="btn">Editar</a>
 
-        <!--DELETE, sem link: precisa ser um formulario POST-->
-        <form method="post" action="{{ url_for('eventos.deletar', id=e.id) }}"
-              onsubmit="return confirm('Excluir este evento?')">
-          <button type="submit">Excluir</button>
-        </form>
-       </li>
-      {% endfor %}
-
-    </ul>
-
-    {% else %}
-      <p class="contagem">Nenhum evento cadastrado.</p>
-    {% endif %}
+      <form method="post" action="{{ url_for('eventos.deletar', id=e.id) }}"
+        onsubmit="return confirm('Excluir este evento?')">
+        <button type="submit">Excluir</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="contagem" id="contagem-eventos">Nenhum evento cadastrado.</p>
+  <ul id="lista-eventos"></ul>
+  {% endif %}
 {% endblock %}
