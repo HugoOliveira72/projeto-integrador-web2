@@ -22,12 +22,6 @@ def exigir_login():
 
 contador = { "total": 0 }
 
-def index():
-    session["visitas"] = session.get("visitas", 0) + 1
-    contador["total"] = session["total"] + 1
-    eventos = EventoDAO.listar()
-    return render_template("index.html", eventos=eventos, visitas=session["visitas"], total=contador["total"])
-
 # Funcoes auxiliares
     
 def converter_vagas_para_inteiro(texto):
@@ -38,6 +32,8 @@ def converter_vagas_para_inteiro(texto):
 
 @evento_bp.route("/", methods=["GET", "POST"])
 def index():
+    session["visitas"] = session.get("visitas", 0) + 1
+    contador["total"] += 1
     if request.method == "POST":
         evento = Evento(
             nome=request.form["nome"],
@@ -55,6 +51,8 @@ def index():
         "index.html",
         eventos=EventoDAO.listar(),
         usuario_logado=obter_usuario_logado(),
+        visitas=session["visitas"],
+        total=contador["total"] 
     )
 
 # UPDATE 
@@ -80,6 +78,10 @@ def editar(id):
 # Somente POST: excluir altera dados, entao nunca deve ser feito por link (GET).
 @evento_bp.route("/deletar/<int:id>", methods=["POST"])
 def deletar(id):
+    # Verifica se é admin
+    if session.get("usuario_perfil") != "admin":
+        flash("Acesso negado. Apenas administradores podem excluir eventos.", "error")
+        return redirect(url_for("eventos.index"))
     evento = EventoDAO.buscar_por_id(id)
     if evento is None:
         abort(404)
@@ -100,11 +102,12 @@ def entrar():
 
 
 # Route sair sessão
-@evento_bp.route("/sair", methods=["GET"])
+@evento_bp.route("/sair", methods=["POST"])
 def sair():
     session.pop("nome", None) #remove nome da sessão
+    session.clear()
     flash("Você saiu do sistema!")
-    return redirect(url_for("autenticacao.login")) # usuarios autentificados
+    return redirect(url_for("eventos.index")) 
 
 # Rotas Jsonify
 

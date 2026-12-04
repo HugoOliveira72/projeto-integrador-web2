@@ -4,6 +4,9 @@ from dao.usuario_dao import UsuarioDAO
 from werkzeug.security import check_password_hash, generate_password_hash
 from models.usuario import Usuario
 
+#senha_hash = generate_password_hash("minha_senha_secreta")
+#confirmar_senha = check_password_hash(senha_hash, "minha_senha_secreta") retorna True
+
 autenticacao_bp = Blueprint("autenticacao", __name__)
 
 
@@ -72,5 +75,6 @@ def autenticar_usuario(email, password):
         session["usuario_nome"] = usuario.nome
         session["usuario_email"] = usuario.email
         session["usuario_perfil"] = usuario.perfil
+        session["nome"] = usuario.nome            # Salva o nome para a saudação
         return True
     return False
