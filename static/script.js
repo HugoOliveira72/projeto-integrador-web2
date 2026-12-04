@@ -1,5 +1,4 @@
 // Função do botão alternar exibição
-
 var botao = document.getElementById("alternar");
 
 if (botao) {
@@ -56,10 +55,7 @@ function criarItemEvento(evento) {
 }
 
 async function atualizarListaEventos() {
-    console.log("[DEBUG] Clique em atualizar-lista", { botaoAtualizar, listaEventos, contagemEventos });
-
     if (!botaoAtualizar || !listaEventos) {
-        console.warn("[DEBUG] Elementos #atualizar-lista ou #lista-eventos não encontrados no DOM.");
         return;
     }
 
@@ -72,8 +68,6 @@ async function atualizarListaEventos() {
             headers: { "Accept": "application/json" }
         });
 
-        console.log("[DEBUG] Resposta /api/eventos:", resposta.status);
-
         if (resposta.status === 401) {
             window.location.href = "/login";
             return;
@@ -84,7 +78,6 @@ async function atualizarListaEventos() {
         }
 
         const eventos = await resposta.json();
-        console.log("[DEBUG] Eventos recebidos:", eventos);
 
         listaEventos.innerHTML = "";
 
@@ -98,7 +91,6 @@ async function atualizarListaEventos() {
             listaEventos.appendChild(criarItemEvento(evento));
         });
     } catch (erro) {
-        console.error("[DEBUG] Erro ao atualizar lista de eventos:", erro);
         if (contagemEventos) {
             contagemEventos.textContent = "Não foi possível atualizar a lista agora.";
         }
@@ -118,7 +110,6 @@ const error = document.getElementById("error");
 
 if (formLogin && error) {
     formLogin.addEventListener("submit", function fazerLogin(evento) {
-        //Guarda o valor do input senha
         var senha = document.getElementById("senha").value;
         let mensagemErro = "";
 
@@ -134,6 +125,5 @@ if (formLogin && error) {
         if (mensagemErro) {
             evento.preventDefault();
         }
-
     });
 }
