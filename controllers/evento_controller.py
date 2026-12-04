@@ -3,6 +3,7 @@ from flask import (flash, request, session, redirect,
 from functools import wraps
 from dao.evento_dao import EventoDAO
 from models.evento import Evento
+from controllers.auth_controller import obter_usuario_logado
 from extensions import db
 from flask import jsonify
 
@@ -38,7 +39,6 @@ def converter_vagas_para_inteiro(texto):
 @evento_bp.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
-        # O __init__ do modelo do ORM aceita apenas argumentos NOMEADOS.
         evento = Evento(
             nome=request.form["nome"],
             data=request.form["data"],
@@ -48,10 +48,14 @@ def index():
         EventoDAO.salvar(evento)
         flash("Evento cadastrado com sucesso!")
         resposta = redirect(url_for("eventos.index"))
-        resposta.set_cookie("exibicao", "compacta", max_age=3600)  # cookie de teste
+        resposta.set_cookie("exibicao", "compacta", max_age=3600)
         return resposta
 
-    return render_template("index.html", eventos=EventoDAO.listar())
+    return render_template(
+        "index.html",
+        eventos=EventoDAO.listar(),
+        usuario_logado=obter_usuario_logado(),
+    )
 
 # UPDATE 
 @evento_bp.route("/editar/<int:id>", methods=["GET", "POST"])

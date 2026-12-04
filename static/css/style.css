@@ -25,6 +25,34 @@ nav {
     margin-top: 8px;
 }
 
+.barra-usuario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 760px;
+    margin: 0 auto 20px;
+    padding: 10px 14px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-sair {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-width: none;
+}
+
+.form-sair button {
+    margin: 0;
+}
+
 h1,
 h2 {
     color: #0a668e;

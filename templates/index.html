@@ -4,6 +4,17 @@
 
 {% block conteudo %}
 
+  {% if usuario_logado %}
+    <div class="barra-usuario">
+      <span>
+        Usuário logado: <strong>{{ usuario_logado.nome }}</strong>
+        ({{ usuario_logado.email }}) — Perfil: {{ usuario_logado.perfil }}
+      </span>
+      <form method="post" action="{{ url_for('autenticacao.sair') }}" class="form-sair">
+        <button type="submit">Sair</button>
+      </form>
+    </div>
+  {% endif %}
 
   <h1>Cadastro de Eventos</h1>
 
